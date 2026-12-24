@@ -3209,7 +3209,7 @@ static int nvshmemt_libfabric_connect_endpoints(nvshmem_transport_t t, int *sele
                                "deeper tx ring, or enable the long-term try_again fix.\n",
                                min_tx_size, npes, base_hwm);
         }
-        uint32_t hwm = std::max(1u, base_hwm / (uint32_t)npes);
+        uint32_t hwm = 2; /* Test only: the window a large job gets, at any npes. */
 
         /* Link put_ack_freq to hwm so the invariant put_ack_freq <= hwm holds by
          * construction. At high npes (e.g. 64) hwm can drop below the static cap
